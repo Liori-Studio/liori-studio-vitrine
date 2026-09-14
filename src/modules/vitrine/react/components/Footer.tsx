@@ -13,10 +13,10 @@ export const Footer = () => {
           </div>
           <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
             <a
-              href="/mentions-legales.html"
+              href="/legal-notice.html"
               className="text-sm text-neutral-400 hover:text-neutral-600 transition-colors"
             >
-              Mentions légales
+              Legal Notice
             </a>
             <p className="text-sm text-neutral-400">{currentYear}</p>
           </div>

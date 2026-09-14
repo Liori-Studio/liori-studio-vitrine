@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Notice - Liori Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white">
+    <div class="max-w-4xl mx-auto px-6 py-12">
+        <header class="mb-12">
+            <h1 class="text-4xl font-bold mb-4">Legal Notice</h1>
+            <a href="/" class="text-blue-600 hover:underline">← Back to home</a>
+        </header>
+
+        <main class="prose prose-lg max-w-none">
+            <section class="mb-8">
+                <h2 class="text-2xl font-semibold mb-4">Publisher</h2>
+                <p class="mb-4">
+                    This website is published by <strong>Mission du Jour SAS</strong>, a société par actions simplifiée registered in France.
+                </p>
+                <ul class="mb-4 space-y-1 list-none pl-0">
+                    <li><strong>Registered office:</strong> 9 rue des Colonnes, 75002 Paris, France</li>
+                    <li><strong>SIREN:</strong> 980 564 215</li>
+                    <li><strong>SIRET (registered office):</strong> 980 564 215 00013</li>
+                    <li><strong>VAT number:</strong> FR41980564215</li>
+                    <li><strong>Incorporated on:</strong> 25 October 2023</li>
+                    <li><strong>Business activity (NAF/APE):</strong> 6201Z — Computer programming</li>
+                </ul>
+                <p class="mb-4">
+                    <strong>Contact:</strong> <a href="mailto:contact@liori.studio" class="text-blue-600 hover:underline">contact@liori.studio</a>
+                </p>
+            </section>
+
+            <section class="mb-8">
+                <h2 class="text-2xl font-semibold mb-4">Hosting</h2>
+                <p class="mb-4">
+                    This website is hosted by <strong>Netlify, Inc.</strong>, 512 2nd Street, Suite 200, San Francisco, CA 94107, United States — <a href="https://www.netlify.com" class="text-blue-600 hover:underline">www.netlify.com</a>.
+                </p>
+            </section>
+
+            <section class="mb-8">
+                <h2 class="text-2xl font-semibold mb-4">Intellectual property</h2>
+                <p class="mb-4">
+                    All content on this website (texts, images, graphics, logo, icons, etc.) is the property of Mission du Jour SAS. Any reproduction without prior written consent is prohibited.
+                </p>
+            </section>
+        </main>
+
+        <footer class="mt-12 pt-8 border-t border-neutral-200">
+            <p class="text-sm text-neutral-500">
+                © <span id="year"></span> Mission du Jour SAS. All rights reserved.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

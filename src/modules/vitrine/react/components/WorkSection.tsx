@@ -4,8 +4,8 @@ import ioriFlashcardsIcon from "@root/assets/images/iori-flashcards-icon.png";
 import findMyselfIcon from "@root/assets/images/findmyself-icon.png";
 import missionDuJourIcon from "@root/assets/images/mission-du-jour-icon.png";
 import annaSignLanguageIcon from "@root/assets/images/anna-sign-language-icon.png";
-import bibleGoIcon from "@root/assets/images/biblego-icon.png";
-import bibleGoDemo from "@root/assets/videos/biblego-demo.mp4";
+import flowIcon from "@root/assets/images/flow-icon.png";
+import flowDemo from "@root/assets/videos/flow-demo.mp4";
 import annaDemo from "@root/assets/videos/anna-demo.mp4";
 import ioriFlashcardsDemo from "@root/assets/videos/iori-flashcards-demo.mp4";
 import { PhoneMockup, PhoneDemo } from "./PhoneMockup";
@@ -15,6 +15,7 @@ type App = {
   name: string;
   description: string;
   stats?: string;
+  rating?: number;
   platforms: string[];
   icon: string;
   releaseDate: Date;
@@ -54,28 +55,34 @@ const getRelativeTime = (date: Date): string => {
 
 const apps: App[] = [
   {
-    id: "biblego",
-    name: "BibleGo",
+    id: "flow",
+    name: "Flow - Master Time",
     description:
-      "An interactive Bible learning app inspired by modern education tools. Structured lessons and quizzes guide users step by step through the Old and New Testament.",
+      "A screen time app paired with a physical pebble that blocks distracting apps. Blocked apps stay locked unless the phone physically touches the pebble, letting users consciously choose when to unlock them — and protect their attention. Sold directly on getyourflow.co.",
+    stats: "500+ pebbles sold",
+    rating: 5.0,
     platforms: ["iOS"],
-    icon: bibleGoIcon,
-    releaseDate: new Date(2026, 4, 2),
-    demoVideo: bibleGoDemo,
+    icon: flowIcon,
+    releaseDate: new Date(2026, 5, 25),
+    demoVideo: flowDemo,
     links: [
       {
         label: "App Store",
-        url: "https://apps.apple.com/fr/app/biblego-%C3%A9tude-de-la-bible/id6764254692",
+        url: "https://apps.apple.com/fr/app/flow-reprenez-le-contr%C3%B4le/id6751422591",
+      },
+      {
+        label: "getyourflow.co",
+        url: "https://getyourflow.co/",
       },
     ],
-    comingSoon: "Soon on Android",
   },
   {
     id: "anna",
     name: "Anna Sign Language",
     description:
       "A Duolingo-like educational app for learning sign language (ASL & LSF) with Anna, a friendly mascot guiding users through interactive lessons. Designed to make sign language learning accessible and engaging for everyone.",
-    stats: "200,000+ downloads",
+    stats: "600,000+ downloads",
+    rating: 4.7,
     platforms: ["iOS", "Android"],
     icon: annaSignLanguageIcon,
     releaseDate: new Date(2026, 1, 18),
@@ -97,6 +104,7 @@ const apps: App[] = [
     description:
       "An intelligent flashcard language learning app with 80+ languages and dialects available. Approved by teachers, it helps learners memorize more effectively using proven educational methods.",
     stats: "1,000,000+ downloads",
+    rating: 4.7,
     platforms: ["iOS", "Android"],
     icon: ioriFlashcardsIcon,
     releaseDate: new Date(2025, 8, 7),
@@ -128,6 +136,7 @@ const apps: App[] = [
     description:
       "A daily challenge-based mobile app where users compete by posting short videos on TikTok. Each day, users receive a challenge; the participant whose video gets the most views wins a cash reward.",
     stats: "400,000+ downloads",
+    rating: 4.7,
     platforms: ["iOS", "Android"],
     icon: missionDuJourIcon,
     releaseDate: new Date(2023, 6, 16),
@@ -299,6 +308,11 @@ const AppContentBody = ({ app, index, showIcon }: AppContentBodyProps) => (
         {app.description}
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        {app.stats && <span className="text-neutral-900">{app.stats}</span>}
+        {app.rating && (
+          <span className="text-neutral-900">★ {app.rating.toFixed(1)}</span>
+        )}
+        <span className="text-neutral-300">{app.platforms.join(" / ")}</span>
         {isJustLaunched(app.releaseDate) ? (
           <span className="inline-flex items-center gap-2 text-neutral-900">
             <span className="relative flex h-1.5 w-1.5">
@@ -308,17 +322,9 @@ const AppContentBody = ({ app, index, showIcon }: AppContentBodyProps) => (
             Just launched
           </span>
         ) : (
-          <>
-            {app.stats && (
-              <span className="text-neutral-900">{app.stats}</span>
-            )}
-            <span className="text-neutral-300">
-              {app.platforms.join(" / ")}
-            </span>
-            <span className="text-neutral-400">
-              Launched {getRelativeTime(app.releaseDate)}
-            </span>
-          </>
+          <span className="text-neutral-400">
+            Launched {getRelativeTime(app.releaseDate)}
+          </span>
         )}
       </div>
       {((app.links && app.links.length > 0) || app.comingSoon) && (
